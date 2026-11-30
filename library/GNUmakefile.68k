@@ -978,28 +978,16 @@ MATH_LIB_IEEE = \
 	math_addsf3.o \
 	math_divdf3.o \
 	math_divsf3.o \
-	math_eqdf2.o \
-	math_eqsf2.o \
 	math_fixdfsi.o \
 	math_fixsfsi.o \
 	math_fixunsdfsi.o \
 	math_fixunssfsi.o \
 	math_floatsidf.o \
 	math_floatsisf.o \
-	math_gedf2.o \
-	math_gesf2.o \
-	math_gtdf2.o \
-	math_gtsf2.o \
-	math_ledf2.o \
-	math_lesf2.o \
-	math_ltdf2.o \
-	math_ltsf2.o \
 	math_muldf3.o \
 	math_mulsf3.o \
-	math_nedf2.o \
 	math_negdf2.o \
 	math_negsf2.o \
-	math_nesf2.o \
 	math_subdf3.o \
 	math_subsf3.o
 
