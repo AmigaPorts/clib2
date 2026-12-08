@@ -36,8 +36,10 @@
 
 /****************************************************************************/
 
-const unsigned char __ctype_table[2 * 128] =
+const unsigned char _ctype_[1 + 2 * 128] =
 {
+	/* EOF      */ 0,
+
 	/*   0      */ __CTYPE_CONTROL,
 	/*   1      */ __CTYPE_CONTROL,
 	/*   2      */ __CTYPE_CONTROL,
@@ -177,10 +179,8 @@ const unsigned char __ctype_table[2 * 128] =
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
 
-const unsigned char * const _ctype_= __ctype_table;
-
 const unsigned char *
 __locale_ctype_ptr (void)
 {
-  return __ctype_table;
+  return _ctype_;
 }

@@ -89,7 +89,8 @@ dump_table(void)
 {
 	int i;
 
-	printf("const unsigned char __ctype_table[128] =\n{\n");
+	printf("const unsigned char _ctype_[1 + 2 * 128] =\n{\n");
+	printf("\t/* EOF      */ 0,\n\n");
 
 	for(i = 0 ; i < 128 ; i++)
 	{
@@ -122,11 +123,13 @@ dump_table(void)
 			printf("0");
 		}
 
-		if(i < 127)
-			printf(",");
-
-		printf("\n");
+		printf(",\n");
 	}
+
+	/* No character above 127 is in any class.  */
+	printf("\n");
+	for(i = 0 ; i < 8 ; i++)
+		printf("\t0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0%s\n", i < 7 ? "," : "");
 
 	printf("};\n");
 }
