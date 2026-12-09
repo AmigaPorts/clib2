@@ -542,7 +542,6 @@ UNIX_LIB = \
 	mount_convertinfo.o \
 	mount_statfs.o \
 	resource_getrlimit.o \
-	resource_setrlimit.o \
 	stat_chmod.o \
 	stat_fstat.o \
 	stat_lstat.o \
