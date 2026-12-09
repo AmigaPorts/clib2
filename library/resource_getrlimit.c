@@ -39,93 +39,81 @@
 #include "stdlib_headers.h"
 #endif /* _STDLIB_HEADERS_H */
 
-/****************************************************************************/
-
 /* The following is not part of the ISO 'C' (1994) standard. */
 
-/****************************************************************************/
+/* The same as newlib's and libnix's.  AmigaOS enforces no limit but the size
+   of a task's stack, so setrlimit() only stores the values, and getrlimit()
+   reports no more stack than the task has.  A limit setrlimit() has not set
+   is RLIM_INFINITY: its bit in limits_set is clear. */
+static struct rlimit limits[RLIM_NLIMITS];
+static unsigned long limits_set;
 
 int
 getrlimit(int resource,struct rlimit *rlp)
 {
 	struct Task *self;
-	int ret = -1;
-	rlim_t l;
+	rlim_t size;
+
+	if((unsigned)resource >= RLIM_NLIMITS)
+	{
+		__set_errno(EINVAL);
+		return(-1);
+	}
 
 	if(rlp == NULL)
 	{
 		__set_errno(EFAULT);
-		goto out;
+		return(-1);
 	}
 
-	switch(resource)
+	if(limits_set & (1UL << resource))
 	{
-		case RLIM_VMEM:
-
-			rlp->rlim_cur = RLIM_INFINITY;
-			rlp->rlim_max = RLIM_INFINITY;
-			break;
-
-		case RLIM_CORE:	/* Coredumps are not supported. */
-
-			rlp->rlim_cur = 0;
-			rlp->rlim_max = 0;
-			break;
-
-		case RLIM_CPU:
-
-			rlp->rlim_cur = RLIM_INFINITY;
-			rlp->rlim_max = RLIM_INFINITY;
-			break;
-
-		case RLIM_DATA:
-
-			#if defined(__amigaos4__)
-			{
-		 		l = AvailMem(MEMF_TOTAL|MEMF_VIRTUAL);
-		 	}
-		 	#else
-			{
-		 		l = AvailMem(MEMF_TOTAL);
-		 	}
-		 	#endif /* __amigaos4__ */
-
-			rlp->rlim_cur = l;
-			rlp->rlim_max = l;
-			break;
-
-		case RLIM_FSIZE:
-
-			rlp->rlim_cur = RLIM_INFINITY;	/* Use RLIM_INFINITY in case we have a 64-bit fs. pathconf() can be more precise. */
-			rlp->rlim_max = RLIM_INFINITY;
-			break;
-
-		case RLIM_NOFILE:
-
-			rlp->rlim_cur = RLIM_INFINITY;
-			rlp->rlim_max = RLIM_INFINITY;
-			break;
-
-		case RLIM_STACK:	/* Return current stacksize. */
-
-			self = FindTask(NULL);
-
-			l = (char *)self->tc_SPUpper - (char *)self->tc_SPLower;
-
-			rlp->rlim_cur = l;
-			rlp->rlim_max = RLIM_INFINITY;
-
-			break;
-
-		default:
-
-			__set_errno(EINVAL);
-			goto out;
+		(*rlp) = limits[resource];
+	}
+	else
+	{
+		rlp->rlim_cur = RLIM_INFINITY;
+		rlp->rlim_max = RLIM_INFINITY;
 	}
 
-	ret = 0;
+	if(resource == RLIMIT_STACK)
+	{
+		self = FindTask(NULL);
+		size = (char *)self->tc_SPUpper - (char *)self->tc_SPLower;
 
- out:
+		if(rlp->rlim_cur > size)
+			rlp->rlim_cur = size;
 
-	return(ret);
+		if(rlp->rlim_max > size)
+			rlp->rlim_max = size;
+	}
+
+	return(0);
+}
+
+int
+setrlimit(int resource,const struct rlimit *rlp)
+{
+	if((unsigned)resource >= RLIM_NLIMITS)
+	{
+		__set_errno(EINVAL);
+		return(-1);
+	}
+
+	if(rlp == NULL)
+	{
+		__set_errno(EFAULT);
+		return(-1);
+	}
+
+	if(rlp->rlim_cur > rlp->rlim_max)
+	{
+		__set_errno(EINVAL);
+		return(-1);
+	}
+
+	limits[resource] = (*rlp);
+	limits_set |= 1UL << resource;
+
+	return(0);
 }

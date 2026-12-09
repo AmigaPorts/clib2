@@ -438,7 +438,6 @@ LIB_UNIX_OBJS = \
 	mount_convertinfo.uo \
 	mount_statfs.uo \
 	resource_getrlimit.uo \
-	resource_setrlimit.uo \
 	stat_chmod.uo \
 	stat_fstat.uo \
 	stat_lstat.uo \
