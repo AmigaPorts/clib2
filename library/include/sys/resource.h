@@ -69,17 +69,35 @@ extern "C" {
 #define	RLIM_SAVED_MAX	(RLIM_INFINITY-1)
 #define	RLIM_SAVED_CUR	(RLIM_INFINITY-2)
 
-/****************************************************************************/
+/* The resources of Linux, with its numbers, as newlib and libnix have them */
+#define	RLIMIT_CPU		0
+#define	RLIMIT_FSIZE		1
+#define	RLIMIT_DATA		2
+#define	RLIMIT_STACK		3
+#define	RLIMIT_CORE		4
+#define	RLIMIT_RSS		5
+#define	RLIMIT_NPROC		6
+#define	RLIMIT_NOFILE		7
+#define	RLIMIT_MEMLOCK		8
+#define	RLIMIT_AS		9
+#define	RLIMIT_LOCKS		10
+#define	RLIMIT_SIGPENDING	11
+#define	RLIMIT_MSGQUEUE		12
+#define	RLIMIT_NICE		13
+#define	RLIMIT_RTPRIO		14
+#define	RLIMIT_RTTIME		15
+#define	RLIM_NLIMITS		16
 
-#define	RLIM_VMEM	1
-#define	RLIM_AS		RLIM_VMEM
-#define	RLIM_CORE	2
-#define	RLIM_CPU	3
-#define	RLIM_DATA	4
-#define	RLIM_FSIZE	5
-#define	RLIM_NOFILE	6
+/* clib2's older names */
+#define	RLIM_VMEM	RLIMIT_AS
+#define	RLIM_AS		RLIMIT_AS
+#define	RLIM_CORE	RLIMIT_CORE
+#define	RLIM_CPU	RLIMIT_CPU
+#define	RLIM_DATA	RLIMIT_DATA
+#define	RLIM_FSIZE	RLIMIT_FSIZE
+#define	RLIM_NOFILE	RLIMIT_NOFILE
 #define	RLIM_OFILE	RLIMIT_NOFILE
-#define	RLIM_STACK	7
+#define	RLIM_STACK	RLIMIT_STACK
 
 /****************************************************************************/
 
