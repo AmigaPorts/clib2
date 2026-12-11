@@ -68,6 +68,9 @@
  * Unlike musl, and like glibc and the BSDs, whitespace may follow the
  * address: only ASCII whitespace, whatever the locale's ctype says. As in
  * libnix and newlib.
+ *
+ * Unlike musl with a 32-bit unsigned long, and like glibc, a part that
+ * overflows strtoul() is rejected, rather than taken for 0xffffffff.
  */
 
 #ifndef _STDLIB_NULL_POINTER_CHECK_H
@@ -76,6 +79,7 @@
 
 /****************************************************************************/
 
+#include <errno.h>
 #include <stdlib.h>
 
 /****************************************************************************/
@@ -101,7 +105,7 @@ inet_aton(const char *cp, struct in_addr *addr)
 	unsigned char *d = (unsigned char *)addr;
 	unsigned long a[4] = { 0 };
 	char *z;
-	int i;
+	int i, saved = errno, overflow;
 
 	assert( cp != NULL && addr != NULL );
 
@@ -119,8 +123,11 @@ inet_aton(const char *cp, struct in_addr *addr)
 
 	for (i = 0; i < 4; i++)
 	{
+		errno = 0;
 		a[i] = strtoul(s, &z, 0);
-		if (z == s || !is_digit(*s))
+		overflow = errno == ERANGE;
+		errno = saved;
+		if (z == s || !is_digit(*s) || overflow)
 		{
 			return(0);
 		}
