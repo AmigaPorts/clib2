@@ -47,17 +47,18 @@
 
 /****************************************************************************/
 
+/* inet_aton()'s parser, which needs no TCP/IP stack. */
 unsigned long
 inet_addr(const char *addr)
 {
 	unsigned long result = 0xFFFFFFFFUL;
+	struct in_addr in;
 
 	ENTER();
 
 	SHOWSTRING(addr);
 
 	assert(addr != NULL);
-	assert(__SocketBase != NULL);
 
 	#if defined(CHECK_FOR_NULL_POINTERS)
 	{
@@ -66,19 +67,16 @@ inet_addr(const char *addr)
 			SHOWMSG("invalid parameter");
 
 			__set_errno(EFAULT);
-			goto out;
+			RETURN(result);
+			return(result);
 		}
 	}
 	#endif /* CHECK_FOR_NULL_POINTERS */
 
-	PROFILE_OFF();
-	result = __inet_addr((char *)addr);
-	PROFILE_ON();
-
- out:
-
-	if(__check_abort_enabled)
-		__check_abort();
+	if(inet_aton(addr, &in))
+	{
+		result = in.s_addr;
+	}
 
 	RETURN(result);
 	return(result);
