@@ -262,6 +262,13 @@ struct sockproto
 #define	SOMAXCONN	5
 
 /*
+ * Values of shutdown()'s how argument.
+ */
+#define	SHUT_RD		0	/* no more receptions */
+#define	SHUT_WR		1	/* no more transmissions */
+#define	SHUT_RDWR	2	/* no more receptions or transmissions */
+
+/*
  * Message header for recvmsg and sendmsg calls.
  * Used value-result for recvmsg, value only for sendmsg.
  */
