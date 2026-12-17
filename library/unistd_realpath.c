@@ -56,6 +56,7 @@ realpath(const char * path_name, char * buffer)
 	#endif /* UNIX_PATH_SEMANTICS */
 	struct DevProc * dvp = NULL;
 	BPTR lock = ZERO;
+	char *allocated_buffer = NULL;
 	char *result = NULL;
 
 	ENTER();
@@ -63,14 +64,14 @@ realpath(const char * path_name, char * buffer)
 	SHOWSTRING(path_name);
 	SHOWPOINTER(buffer);
 
-	assert( path_name != NULL && buffer != NULL );
+	assert( path_name != NULL );
 
 	if(__check_abort_enabled)
 		__check_abort();
 
 	#if defined(CHECK_FOR_NULL_POINTERS)
 	{
-		if(path_name == NULL || buffer == NULL)
+		if(path_name == NULL)
 		{
 			SHOWSTRING("invalid parameters");
 
@@ -79,6 +80,22 @@ realpath(const char * path_name, char * buffer)
 		}
 	}
 	#endif /* CHECK_FOR_NULL_POINTERS */
+
+	/* If no buffer is provided, allocate one. The caller has to
+	   release it with free(). */
+	if(buffer == NULL)
+	{
+		allocated_buffer = malloc(PATH_MAX);
+		if(allocated_buffer == NULL)
+		{
+			SHOWMSG("not enough memory");
+
+			__set_errno(ENOMEM);
+			goto out;
+		}
+
+		buffer = allocated_buffer;
+	}
 
 	#if defined(UNIX_PATH_SEMANTICS)
 	{
@@ -156,6 +173,9 @@ realpath(const char * path_name, char * buffer)
 	UnLock(lock);
 
 	PROFILE_ON();
+
+	if(result == NULL && allocated_buffer != NULL)
+		free(allocated_buffer);
 
 	RETURN(result);
 	return(result);
