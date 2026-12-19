@@ -972,15 +972,7 @@ MATH_LIB_881 = \
 
 MATH_LIB_IEEE = \
 	m.lib_rev.o \
-	$(MATH_LIB) \
-	math_fixdfsi.o \
-	math_fixsfsi.o \
-	math_fixunsdfsi.o \
-	math_fixunssfsi.o \
-	math_floatsidf.o \
-	math_floatsisf.o \
-	math_negdf2.o \
-	math_negsf2.o
+	$(MATH_LIB)
 
 NET_LIB = \
 	net.lib_rev.o \
