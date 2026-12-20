@@ -281,8 +281,6 @@ LIB_C_OBJS3 = \
 	stdlib_mkdtemp.o \
 	stdlib_mkstemp.o \
 	stdlib_mktemp.o \
-	stdlib_modsi3.o \
-	stdlib_mulsi3.o \
 	stdlib_never_free.o \
 	stdlib_osliberror.o \
 	stdlib_oslibversion.o \
@@ -321,9 +319,6 @@ LIB_C_OBJS3 = \
 	stdlib_termination_message.o \
 	stdlib_threshold.o \
 	stdlib_utilitybase.o \
-	stdlib_udivsi3.o \
-	stdlib_udivsi4.o \
-	stdlib_umodsi3.o \
 	stdlib_unsetenv.o \
 	strings_ffs.o \
 	strings_strcasecmp.o \

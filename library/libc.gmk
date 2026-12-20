@@ -207,8 +207,6 @@ C_LIB := \
 	stdlib_detach.o \
 	stdlib_disablerequesters.o \
 	stdlib_div.o \
-	stdlib_divsi3.o \
-	stdlib_divsi4.o \
 	stdlib_dlclose.o \
 	stdlib_dlerror.o \
 	stdlib_dlopen.o \
@@ -244,8 +242,6 @@ C_LIB := \
 	stdlib_mkdtemp.o \
 	stdlib_mkstemp.o \
 	stdlib_mktemp.o \
-	stdlib_modsi3.o \
-	stdlib_mulsi3.o \
 	stdlib_never_free.o \
 	stdlib_osliberror.o \
 	stdlib_oslibversion.o \
@@ -285,9 +281,6 @@ C_LIB := \
 	stdlib_termination_message.o \
 	stdlib_threshold.o \
 	stdlib_utilitybase.o \
-	stdlib_udivsi3.o \
-	stdlib_udivsi4.o \
-	stdlib_umodsi3.o \
 	stdlib_unsetenv.o \
 	stdlib_wcstombs.o \
 	stdlib_wctomb.o \
