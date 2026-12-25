@@ -35,10 +35,38 @@
 
 /****************************************************************************/
 
+#if defined(__GNUC__) && !defined(__PPC__)
+
+/* The procedure RawDoFmt() uses for a NULL PutChProc since exec V45.1; older
+   versions would call address 0. It must return with A3 advanced, which a C
+   function can't do: A3 is call-saved. */
+extern VOID stuff_char(VOID);
+
+asm("                           \n\
+    .text                       \n\
+    .even                       \n\
+_stuff_char:                    \n\
+    move.b  d0,(a3)+            \n\
+    rts                         \n\
+");
+
+#endif /* __GNUC__ && !__PPC__ */
+
+/****************************************************************************/
+
+/* put_char_routine gets the character in D0 and put_char_data in A3, as from
+   RawDoFmt(). If it is NULL, the text is stored at put_char_data. */
 VOID
 KDoFmt(const char * format_string,APTR data_stream,APTR put_char_routine,APTR put_char_data)
 {
 	assert( format_string != NULL );
+
+	#if defined(__GNUC__) && !defined(__PPC__)
+	{
+		if(put_char_routine == NULL)
+			put_char_routine = (APTR)stuff_char;
+	}
+	#endif /* __GNUC__ && !__PPC__ */
 
 	if(format_string != NULL)
 		RawDoFmt((STRPTR)format_string,data_stream,(VOID (*)())put_char_routine,put_char_data);
