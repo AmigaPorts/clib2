@@ -53,157 +53,16 @@
 
 /****************************************************************************/
 
-static struct MsgPort *	old_console_task;
-static BOOL				restore_console_task;
-
-/****************************************************************************/
-
-static BOOL restore_streams;
-
-/****************************************************************************/
-
-static BPTR old_output;
-static BPTR old_input;
-
-/****************************************************************************/
-
-static BPTR output;
-static BPTR input;
-
-/****************************************************************************/
-
-struct WBStartup * NOCOMMON __WBenchMsg;
+/* The file descriptor table. It is here, and the file handle table in
+   stdio_init_exit.c, so that a program which uses either one links the
+   constructors of both files. */
+struct fd **	NOCOMMON __fd;
+int				NOCOMMON __num_fd;
 
 /****************************************************************************/
 
 /* CPU cache line size; used to align I/O buffers for best performance. */
 ULONG __cache_line_size = 32;
-
-/****************************************************************************/
-
-FILE_DESTRUCTOR(workbench_exit)
-{
-	ENTER();
-
-	PROFILE_OFF();
-
-	/* Now clean up after the streams set up for Workbench startup... */
-	if(restore_console_task)
-	{
-		SetConsoleTask((struct MsgPort *)old_console_task);
-		old_console_task = NULL;
-
-		restore_console_task = FALSE;
-	}
-
-	if(restore_streams)
-	{
-		SelectInput(old_input);
-		old_input = ZERO;
-
-		SelectOutput(old_output);
-		old_output = ZERO;
-
-		restore_streams = FALSE;
-	}
-
-	if(input != ZERO)
-	{
-		Close(input);
-		input = ZERO;
-	}
-
-	if(output != ZERO)
-	{
-		Close(output);
-		output = ZERO;
-	}
-
-	PROFILE_ON();
-
-	LEAVE();
-}
-
-/****************************************************************************/
-
-STATIC int
-wb_file_init(void)
-{
-	int result = ERROR;
-
-	PROFILE_OFF();
-
-	__original_current_directory = CurrentDir(__WBenchMsg->sm_ArgList[0].wa_Lock);
-	__current_directory_changed = TRUE;
-
-	if (__stdio_window_specification != NULL)
-	{
-		input = Open(__stdio_window_specification,MODE_NEWFILE);	
-	}
-	else if (__WBenchMsg->sm_ToolWindow != NULL)
-	{
-		input = Open(__WBenchMsg->sm_ToolWindow,MODE_NEWFILE);	
-	}
-	else
-	{
-		static const char console_prefix[] = "CON:20/20/600/150/";
-		static const char console_suffix[] = " Output/AUTO/CLOSE/WAIT";
-		STRPTR window_specifier;
-		STRPTR tool_name;
-		size_t len;
-
-		tool_name = FilePart(__WBenchMsg->sm_ArgList[0].wa_Name);
-
-		len = strlen(console_prefix) + strlen(tool_name) + strlen(console_suffix);
-
-		window_specifier = malloc(len+1);
-		if(window_specifier == NULL)
-			goto out;
-
-		strcpy(window_specifier,console_prefix);
-		strcat(window_specifier,tool_name);
-		strcat(window_specifier,console_suffix);
-
-		input = Open(window_specifier,MODE_NEWFILE);
-
-		free(window_specifier);
-	}
-
-	if(input == ZERO)
-		input = Open("NIL:",MODE_NEWFILE);
-
-	if(input != ZERO)
-	{
-		struct FileHandle * fh = BADDR(input);
-
-		old_console_task = SetConsoleTask(fh->fh_Type);
-
-		output = Open("CONSOLE:",MODE_NEWFILE);
-		if(output != ZERO)
-			restore_console_task = TRUE;
-		else
-			SetConsoleTask((struct MsgPort *)old_console_task);
-	}
-
-	if(output == ZERO)
-		output = Open("NIL:",MODE_NEWFILE);
-
-	if(input == ZERO || output == ZERO)
-		goto out;
-
-	old_input	= SelectInput(input);
-	old_output	= SelectOutput(output);
-
-	restore_streams = TRUE;
-
-	result = OK;
-
- out:
-
-	PROFILE_ON();
-
-	return(result);
-}
 
 /****************************************************************************/
 
@@ -237,13 +96,6 @@ FILE_CONSTRUCTOR(stdio_file_init)
 		}
 	}
 	#endif /* __amigaos4__ */
-
-	/* If we were invoked from Workbench, set up the standard I/O streams. */
-	if(__WBenchMsg != NULL)
-	{
-		if(wb_file_init() < 0)
-			goto out;
-	}
 
 	/* Now initialize the standard I/O streams (input, output, error). */
 	for(i = STDIN_FILENO ; i <= STDERR_FILENO ; i++)

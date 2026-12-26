@@ -170,7 +170,8 @@ call_main(void)
 		SHOWMSG("we have a stack overflow");
 
 		/* Dump all currently unwritten data, especially to the console. */
-		__flush_all_files(-1);
+		if(__flush_stdio != NULL)
+			(*__flush_stdio)(-1);
 
 		__show_error("Stack overflow detected");
 

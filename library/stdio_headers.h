@@ -425,6 +425,8 @@ extern const char * NOCOMMON __file_lock_semaphore_name;
 
 extern BOOL NOCOMMON __no_standard_io;
 
+extern int (* NOCOMMON __flush_stdio)(int buffer_mode);
+
 /****************************************************************************/
 
 /* CPU cache line size; used to align I/O buffers for best performance. */
