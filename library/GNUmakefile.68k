@@ -309,6 +309,8 @@ C_LIB = \
 	stdlib_alloca.o \
 	stdlib_alloca_cleanup.o \
 	stdlib_alloca_trap.o \
+	stdlib_arc4random.o \
+	stdlib_arc4random_uniform.o \
 	stdlib_assertion_failure.o \
 	stdlib_atexit.o \
 	stdlib_atoi.o \
@@ -470,6 +472,7 @@ C_LIB = \
 	unistd_fsync.o \
 	unistd_ftruncate.o \
 	unistd_getcwd.o \
+	unistd_getentropy.o \
 	unistd_getopt.o \
 	unistd_getpid.o \
 	unistd_init_exit.o \
