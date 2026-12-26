@@ -500,6 +500,11 @@ extern __stdargs void _Exit(int status);
 
 /****************************************************************************/
 
+/* C11 */
+extern __stdargs void *aligned_alloc(size_t alignment,size_t size);
+
+/****************************************************************************/
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

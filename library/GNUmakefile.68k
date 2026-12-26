@@ -319,6 +319,7 @@ C_LIB = \
 	stdio_vscanf.o \
 	stdlib_abort.o \
 	stdlib_abs.o \
+	stdlib_aligned_alloc.o \
 	stdlib_alloca.o \
 	stdlib_alloca_cleanup.o \
 	stdlib_alloca_trap.o \
@@ -1330,6 +1331,8 @@ $(LIBC_OBJS)/stdlib_stacksize.o : stdlib_stacksize.c stdlib_gcc_help.h
 $(LIBC_OBJS)/stdlib_getdefstacksize.o : stdlib_getdefstacksize.c stdlib_gcc_help.h
 
 $(LIBC_OBJS)/stdlib_shell_escape.o : stdlib_shell_escape.c stdlib_gcc_help.h
+
+$(LIBC_OBJS)/stdlib_aligned_alloc.o : stdlib_aligned_alloc.c stdlib_memory.h include/stdlib.h
 
 $(LIBC_OBJS)/stdlib_alloca.o : stdlib_alloca.c stdlib_memory.h include/stdlib.h
 

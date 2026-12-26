@@ -156,10 +156,22 @@ extern char * __getcwd(char * buffer,size_t buffer_size,const char *file,int lin
  */
 #define MN_SIZE_NEVERFREE (0x80000000UL)
 
-/* This obtains the allocation size from a memory node, ignoring
- * the "never free" flag altogether.
+/* If this flag is set in mn_Size, then aligned_alloc() put this memory
+ * node inside of a larger allocation. The pointer in front of the node
+ * leads to the memory node of that allocation. The size of an allocation
+ * is a multiple of 4, which leaves this bit unused.
  */
+#define MN_SIZE_ALIGNED (0x00000001UL)
+
+/* This obtains the allocation size from a memory node, ignoring
+ * the flags altogether. The memory debugging code stores sizes which
+ * are not multiples of 4, and has no nodes for aligned_alloc().
+ */
+#ifdef __MEM_DEBUG
 #define GET_MN_SIZE(mn) ((mn)->mn_Size & ~MN_SIZE_NEVERFREE)
+#else
+#define GET_MN_SIZE(mn) ((mn)->mn_Size & ~(MN_SIZE_NEVERFREE|MN_SIZE_ALIGNED))
+#endif /* __MEM_DEBUG */
 
 struct MemoryNode
 {
