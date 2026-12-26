@@ -510,6 +510,11 @@ __free_memory_node(struct MemoryNode * mn,const char * UNUSED file,int UNUSED li
 	}
 	#else
 	{
+		/* Did aligned_alloc() make this node? Then free the allocation
+		   which contains it. */
+		if(FLAG_IS_SET(mn->mn_Size, MN_SIZE_ALIGNED))
+			mn = ((struct MemoryNode **)mn)[-1];
+
 		remove_and_free_memory_node(mn);
 	}
 	#endif /* __MEM_DEBUG */
