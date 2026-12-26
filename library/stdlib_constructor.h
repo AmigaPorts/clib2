@@ -136,6 +136,11 @@
 #define STK_CONSTRUCTOR(name)		CONSTRUCTOR(name,	8)
 #define STK_DESTRUCTOR(name)		DESTRUCTOR(name,	8)
 
+/* The console window opens before stdio looks at Input() and Output(), and
+   closes after stdio has flushed its buffers. */
+#define WORKBENCH_CONSTRUCTOR(name)	CONSTRUCTOR(name,	8)
+#define WORKBENCH_DESTRUCTOR(name)	DESTRUCTOR(name,	8)
+
 #define STDIO_CONSTRUCTOR(name)		CONSTRUCTOR(name,	7)
 #define STDIO_DESTRUCTOR(name)		DESTRUCTOR(name,	7)
 

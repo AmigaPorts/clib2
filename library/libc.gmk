@@ -284,6 +284,7 @@ C_LIB := \
 	stdlib_unsetenv.o \
 	stdlib_wcstombs.o \
 	stdlib_wctomb.o \
+	stdlib_workbench.o \
 	strings_ffs.o \
 	strings_strcasecmp.o \
 	strings_strncasecmp.o \

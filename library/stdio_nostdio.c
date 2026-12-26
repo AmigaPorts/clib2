@@ -38,3 +38,7 @@
 /****************************************************************************/
 
 BOOL NOCOMMON __no_standard_io;
+
+/* __flush_all_files() in a program that uses stdio, or NULL. The startup code
+   calls it through this pointer, so that it doesn't link stdio. */
+int (* NOCOMMON __flush_stdio)(int buffer_mode);

@@ -320,6 +320,7 @@ LIB_C_OBJS3 = \
 	stdlib_threshold.o \
 	stdlib_utilitybase.o \
 	stdlib_unsetenv.o \
+	stdlib_workbench.o \
 	strings_ffs.o \
 	strings_strcasecmp.o \
 	strings_strncasecmp.o \

@@ -59,12 +59,6 @@ int				NOCOMMON __num_iob;
 
 /****************************************************************************/
 
-/* The file descriptor table. */
-struct fd **	NOCOMMON __fd;
-int				NOCOMMON __num_fd;
-
-/****************************************************************************/
-
 void
 __close_all_files(void)
 {
@@ -123,6 +117,8 @@ STDIO_CONSTRUCTOR(stdio_init)
 	BOOL success = FALSE;
 
 	ENTER();
+
+	__flush_stdio = __flush_all_files;
 
 	if(__stdio_lock_init() < 0)
 		goto out;

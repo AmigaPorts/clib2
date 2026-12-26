@@ -392,6 +392,7 @@ C_LIB = \
 	stdlib_threshold.o \
 	stdlib_utilitybase.o \
 	stdlib_unsetenv.o \
+	stdlib_workbench.o \
 	strings_ffs.o \
 	strings_strcasecmp.o \
 	strings_strncasecmp.o \
@@ -1532,6 +1533,7 @@ CONSTRUCTOR_FILES = \
 	stdlib_malloc.c \
 	stdlib_program_name.c \
 	stdlib_setenv.c \
+	stdlib_workbench.c \
 	time_clock.c \
 	unistd_chdir_exit.c \
 	unistd_init_exit.c \
