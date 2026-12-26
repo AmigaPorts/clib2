@@ -75,10 +75,10 @@ VOID RawPutChar(UBYTE c);
 #ifndef __PPC__
 
 #define RawMayGetChar() ({ \
-  UBYTE _RawMayGetChar__re = \
+  LONG _RawMayGetChar__re = \
   ({ \
   register struct Library * const __RawMayGetChar__bn __asm("a6") = SysBase;\
-  register UBYTE __RawMayGetChar__re __asm("d0"); \
+  register LONG __RawMayGetChar__re __asm("d0"); \
   __asm volatile ("jsr a6@(-510:W)" \
   : "=r"(__RawMayGetChar__re) \
   : "r"(__RawMayGetChar__bn) \
