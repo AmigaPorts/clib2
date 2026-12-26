@@ -67,3 +67,7 @@ jobs:
           python3 gen_strtod_vectors.py strtod_vectors.h
           m68k-amigaos-gcc -mcrt=clib2 -O2 -Wall -Wextra -o strtod_test strtod_test.c -lm
           vamos strtod_test
+          m68k-amigaos-gcc -mcrt=clib2 -O2 -Wall -Wextra -o aligned_alloc_test aligned_alloc_test.c
+          vamos aligned_alloc_test
+          m68k-amigaos-gcc -mcrt=clib2 -O2 -Wall -Wextra -DSLAB_SIZE=4096 -o aligned_alloc_slab_test aligned_alloc_test.c
+          vamos aligned_alloc_slab_test

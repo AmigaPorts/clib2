@@ -188,6 +188,7 @@ C_LIB := \
 	stdio_vsprintf_hook_entry.o \
 	stdlib_abort.o \
 	stdlib_abs.o \
+	stdlib_aligned_alloc.o \
 	stdlib_alloca.o \
 	stdlib_alloca_cleanup.o \
 	stdlib_alloca_trap.o \
