@@ -232,6 +232,7 @@ LIB_C_OBJS2 = \
 	stdio_vscanf.o \
 	stdlib_abort.o \
 	stdlib_abs.o \
+	stdlib_aligned_alloc.o \
 	stdlib_alloca.o \
 	stdlib_alloca_cleanup.o \
 	stdlib_alloca_trap.o \
