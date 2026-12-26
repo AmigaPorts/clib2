@@ -127,6 +127,7 @@ extern __stdargs unsigned int sleep(unsigned int seconds);
 extern __stdargs void usleep(unsigned long microseconds);
 extern __stdargs int getopt(int argc, char * const argv[], const char *opts);
 extern __stdargs pid_t getpid(void);
+extern __stdargs int getentropy(void * buffer, size_t length);
 extern __stdargs char *realpath(const char *file_name, char *resolved_name);
 extern __stdargs int fsync(int file_descriptor);
 extern __stdargs int fdatasync(int file_descriptor);

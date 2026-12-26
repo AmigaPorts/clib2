@@ -191,6 +191,14 @@ extern __stdargs int rand_r(unsigned int * seed);
 
 /****************************************************************************/
 
+/* Random numbers that need no seed; they are not cryptographically secure.
+   The 32 bit type is unsigned long, as in newlib's declarations above. */
+extern __stdargs unsigned long arc4random(void);
+extern __stdargs unsigned long arc4random_uniform(unsigned long upper_bound);
+extern __stdargs void arc4random_buf(void * buffer, size_t length);
+
+/****************************************************************************/
+
 /*
  * You can switch the built-in memory allocator, which is a thin wrapper
  * around the AmigaOS built-in memory management system, to use a slab
