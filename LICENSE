@@ -96,11 +96,14 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
 -----------------------------------------------------------------------------
-Other parts, among them the remaining complex functions, are licensed as
-follows, with the copyright of Stephen L. Moshier (2008) or of Frust GmbH
-(2021), as each file says.
+Other parts, among them the remaining complex functions and arc4random(), are
+licensed as follows, with the copyright that each file states.
 -----------------------------------------------------------------------------
+Copyright (c) 1996 David Mazieres <dm@uun.org>
 Copyright (c) 2008 Stephen L. Moshier <steve@moshier.net>
+Copyright (c) 2008 Damien Miller <djm@openbsd.org>
+Copyright (c) 2013 Markus Friedl <markus@openbsd.org>
+Copyright (c) 2014 Theo de Raadt <deraadt@openbsd.org>
 Copyright (c) 2021 Frust GmbH
 
 Permission to use, copy, modify, and distribute this software for any
