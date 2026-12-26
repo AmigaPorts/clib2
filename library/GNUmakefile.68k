@@ -128,10 +128,23 @@ INCLUDES = -Iinclude -I. -Inetinclude
 #OPTIONS = -fno-builtin -fno-common -DNDEBUG -D__THREAD_SAFE
 #OPTIONS = -fno-builtin -fno-common -D__MEM_DEBUG
 #OPTIONS = -fno-builtin -fno-common -DDEBUG -D__MEM_DEBUG -DNO_INLINE_STDARG
-#OPTIMIZE = -O3 -fomit-frame-pointer -funroll-loops    -finline-functions
-OPTIMIZE = -O  -fomit-frame-pointer -fstrength-reduce -finline-functions
-#OPTIMIZE = -O2 -fomit-frame-pointer
 #DEBUG = -g
+
+# Built for size, except for the FPU libm and for what sits in inner loops:
+# the string functions, qsort() and malloc().
+OPTIMIZE = -Os -fomit-frame-pointer
+OPTIMIZE_SPEED = -O2 -fomit-frame-pointer
+
+# -frounding-math: some functions raise a floating-point exception by computing
+# an inexact result, which gcc would otherwise compute at compile time.
+$(LIBM881_OBJS)/%.o : OPTIMIZE = $(OPTIMIZE_SPEED) -frounding-math
+$(LIBC_OBJS)/string_%.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/strings_%.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/stdlib_qsort.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/stdlib_malloc.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/stdlib_free.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/stdlib_realloc.o : OPTIMIZE = $(OPTIMIZE_SPEED)
+$(LIBC_OBJS)/stdlib_slab.o : OPTIMIZE = $(OPTIMIZE_SPEED)
 
 CFLAGS = \
 	$(WARNINGS) $(OPTIMIZE) $(DEBUG) $(OPTIONS) \
