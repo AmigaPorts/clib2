@@ -397,6 +397,7 @@ FILE_CONSTRUCTOR(stdio_file_init)
 	}
 	#endif /* __THREAD_SAFE */
 
+	#if !defined(__amigaos4__)
 	/* errno has stdin, stdout and stderr attached, where newlib's struct
 	   _reent keeps them, for code built against newlib's headers, such as
 	   m68k-amigaos's libstdc++.  These are the FILEs, not the file
@@ -405,6 +406,7 @@ FILE_CONSTRUCTOR(stdio_file_init)
 	errno[1] = (int)__iob[STDIN_FILENO];
 	errno[2] = (int)__iob[STDOUT_FILENO];
 	errno[3] = (int)__iob[STDERR_FILENO];
+	#endif /* __amigaos4__ */
 
 	success = TRUE;
 
