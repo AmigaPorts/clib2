@@ -2,6 +2,7 @@
    such a block, with the memory pool or, built with -DSLAB_SIZE=4096, with
    the slab allocator.  The exit code is the number of failures.  */
 
+#include <dos.h>
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -39,8 +40,9 @@ static int filled(const unsigned char *p, int c, size_t size)
 }
 
 /* A block of each size at once, between blocks of malloc(), which must keep
-   their contents.  */
-static void test_align(size_t align)
+   their contents.  With RESIZE, realloc() frees the aligned blocks, else
+   free().  */
+static void test_align(size_t align, int resize)
 {
   unsigned char *p[NSIZES], *q[NSIZES];
   size_t i;
@@ -59,8 +61,11 @@ static void test_align(size_t align)
   for (i = 0; i < NSIZES; i++)
     {
       check(filled(p[i], i + 1, sizes[i]), "contents", align, sizes[i]);
-      p[i] = realloc(p[i], sizes[i] + 500);
-      check(p[i] && filled(p[i], i + 1, sizes[i]), "realloc", align, sizes[i]);
+      if (resize)
+        {
+          p[i] = realloc(p[i], sizes[i] + 500);
+          check(p[i] && filled(p[i], i + 1, sizes[i]), "realloc", align, sizes[i]);
+        }
     }
   for (i = 0; i < NSIZES; i++)
     {
@@ -86,11 +91,20 @@ int main(void)
   size_t i;
 
   for (i = 0; i < NALIGNS; i++)
-    test_align(aligns[i]);
+    {
+      test_align(aligns[i], 0);
+      test_align(aligns[i], 1);
+    }
   test_error(0, 8, EINVAL, "EINVAL");
   test_error(24, 8, EINVAL, "EINVAL");
   test_error(16, SIZE_MAX - 8, ENOMEM, "ENOMEM");
   test_error((size_t)1 << 31, 1, ENOMEM, "ENOMEM");
+
+  /* No free memory is enough: every allocation fails.  */
+  __free_memory_threshold = SIZE_MAX;
+  test_error(4, 8, ENOMEM, "out of memory");
+  test_error(16, 8, ENOMEM, "out of memory");
+  __free_memory_threshold = 0;
   check(__current_memory_allocated == before, "memory freed", 0, 0);
 
   printf("aligned_alloc: %d failures\n", failures);

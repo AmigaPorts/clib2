@@ -72,6 +72,15 @@ aligned_alloc(size_t alignment,size_t size)
 		return(NULL);
 	}
 
+	#ifdef __MEM_DEBUG
+	{
+		/* The memory debugging code finds an allocation only by the
+		   address which malloc() returned. */
+		__set_errno(ENOMEM);
+		return(NULL);
+	}
+	#endif /* __MEM_DEBUG */
+
 	ptr = malloc(total_size);
 	if(ptr == NULL || ((ULONG)ptr & (alignment - 1)) == 0)
 		return(ptr);
