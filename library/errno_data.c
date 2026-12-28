@@ -37,11 +37,19 @@
 
 /****************************************************************************/
 
+#if defined(__amigaos4__)
+/* A plain int: the libraries built with -msdata=sysv reach errno in the
+   small data area, which an object of more than 8 bytes is not put in, so
+   the array below would not link with them.  The C++ libraries of
+   AmigaOS 4 are built with clib2's own headers, and need none of it. */
+int errno;
+#else
 // errno has stdin,stdout,stderr attached for a minimal newlib compatibility
 int errno[4];
+#endif /* __amigaos4__ */
 
 int *__errno (void) {
-	return &errno[0];
+	return (int *)&errno;
 }
 
 #if !defined(__amigaos4__)
@@ -54,4 +62,4 @@ __stdargs int *__amigaos_errno (void) {
 #endif
 
 // provide a minimal reent structure.
-int * _impure_ptr = &errno[0];
+int * _impure_ptr = (int *)&errno;
